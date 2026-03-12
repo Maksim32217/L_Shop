@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../../context/AuthContext';
+import './Auth.css'; 
 
 export const Auth = () => {
     const { loginUser } = useContext(AuthContext);
@@ -46,24 +47,26 @@ export const Auth = () => {
 
     return (
         <div className="auth-container">
-            <h2>{isLoginMode ? 'Вход' : 'Регистрация'}</h2>
-            <form data-registration onSubmit={handleSubmit}>
-                {!isLoginMode && (
-                    <>
-                        <input name="name" placeholder="Имя" onChange={handleChange} required />
-                        <input name="email" type="email" placeholder="Email" onChange={handleChange} required />
-                        <input name="phone" placeholder="Телефон" onChange={handleChange} />
-                    </>
-                )}
-                {isLoginMode && (
-                    <input name="loginOrEmail" placeholder="Логин/Email/Телефон" onChange={handleChange} required />
-                )}
-                <input name="password" type="password" placeholder="Пароль" onChange={handleChange} required />
-                <button type="submit">{isLoginMode ? 'Войти' : 'Зарегистрироваться'}</button>
-            </form>
-            <button onClick={() => setIsLoginMode(!isLoginMode)}>
-                {isLoginMode ? 'Нет аккаунта? Зарегистрируйтесь' : 'Уже есть аккаунт? Войти'}
-            </button>
+            <div className="auth-card">
+                <h2>{isLoginMode ? 'Вход' : 'Регистрация'}</h2>
+                <form data-registration onSubmit={handleSubmit}>
+                    {!isLoginMode && (
+                        <>
+                            <input name="name" placeholder="Имя" onChange={handleChange} required />
+                            <input name="email" type="email" placeholder="Email" onChange={handleChange} required />
+                            <input name="phone" placeholder="Телефон" onChange={handleChange} />
+                        </>
+                    )}
+                    {isLoginMode && (
+                        <input name="loginOrEmail" placeholder="Логин / Email / Телефон" onChange={handleChange} required />
+                    )}
+                    <input name="password" type="password" placeholder="Пароль" onChange={handleChange} required />
+                    <button type="submit" className="submit-btn">{isLoginMode ? 'Войти' : 'Зарегистрироваться'}</button>
+                </form>
+                <button className="switch-btn" onClick={() => setIsLoginMode(!isLoginMode)}>
+                    {isLoginMode ? 'Нет аккаунта? Зарегистрируйтесь' : 'Уже есть аккаунт? Войти'}
+                </button>
+            </div>
         </div>
     );
 };
