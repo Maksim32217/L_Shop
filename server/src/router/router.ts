@@ -1,16 +1,12 @@
-import { Router } from 'express';
-import { register, login, checkAuth } from '../controllers/users/user.controller';
-import { createDelivery } from '../controllers/delivery/delivery.controller';
-// Импортируем мидлвар для защиты будущих роутов
+code
+TypeScript
+download
+content_copy
+expand_less
 import { authMiddleware } from '../middleware/auth.middleware';
+import { getBasket, addToBasket } from '../controllers/basket/basket.controller';
 
-const router = Router();
-
-// --- Роуты авторизации (Публичные) ---
-router.post('/register', register);
-router.post('/login', login);
-router.post('/delivery', authMiddleware, createDelivery);
-router.get('/auth/check', checkAuth);
-
-
-export default router; 
+// ...
+router.get('/basket', authMiddleware, getBasket);
+router.post('/basket', authMiddleware, addToBasket);
+// ...
